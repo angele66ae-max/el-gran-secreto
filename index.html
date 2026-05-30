@@ -3,894 +3,606 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>El Gran Secreto — Automatización Total</title>
+<title>El Gran Secreto — Fábrica de Videos</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#06060a;
-  --bg2:#0c0c14;
-  --bg3:#12121e;
-  --card:#0f0f1a;
-  --border:rgba(255,140,0,0.12);
-  --border2:rgba(255,140,0,0.3);
-  --text:#f0ece0;
-  --muted:#6a6070;
-  --gold:#FFD700;
-  --orange:#FF8C00;
-  --red:#FF3C3C;
-  --green:#00E676;
-  --blue:#4FC3F7;
-  --purple:#B388FF;
+  --bg:#06060a;--bg2:#0c0c14;--bg3:#12121e;--card:#0f0f1a;
+  --border:rgba(255,140,0,0.12);--border2:rgba(255,140,0,0.3);
+  --text:#f0ece0;--muted:#6a6070;
+  --gold:#FFD700;--orange:#FF8C00;--red:#FF3C3C;--green:#00E676;--blue:#4FC3F7;
 }
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden;min-height:100vh}
-
-/* grain */
-body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:999;opacity:0.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden}
 ::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--orange);border-radius:3px}
 
-/* HEADER */
 header{
   position:sticky;top:0;z-index:100;
   padding:0.9rem 2rem;
-  background:rgba(6,6,10,0.95);
+  background:rgba(6,6,10,0.97);
   backdrop-filter:blur(20px);
   border-bottom:1px solid var(--border);
   display:flex;align-items:center;justify-content:space-between;
 }
 .logo{font-family:'Bebas Neue',cursive;font-size:1.6rem;letter-spacing:0.1em;color:var(--gold)}
 .logo span{color:var(--orange)}
-.header-status{display:flex;align-items:center;gap:1rem}
-.live-badge{
-  display:flex;align-items:center;gap:0.4rem;
-  font-family:'JetBrains Mono',monospace;font-size:0.68rem;font-weight:700;
-  color:var(--green);
-  background:rgba(0,230,118,0.08);
-  border:1px solid rgba(0,230,118,0.2);
-  padding:0.25rem 0.8rem;border-radius:2rem;
-}
-.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 1.5s infinite}
+.hbadge{display:flex;align-items:center;gap:0.4rem;font-family:'JetBrains Mono',monospace;font-size:0.68rem;font-weight:700;color:var(--green);background:rgba(0,230,118,0.08);border:1px solid rgba(0,230,118,0.2);padding:0.25rem 0.8rem;border-radius:2rem}
+.hdot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 1.5s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
 
-/* MAIN GRID */
-.grid{display:grid;grid-template-columns:320px 1fr;gap:0;min-height:calc(100vh - 54px)}
+.wrap{max-width:1100px;margin:0 auto;padding:2rem}
 
-/* LEFT PANEL */
-.left{
-  background:var(--bg2);
-  border-right:1px solid var(--border);
-  padding:1.5rem;
-  display:flex;flex-direction:column;gap:1.2rem;
-  position:sticky;top:54px;height:calc(100vh - 54px);
-  overflow-y:auto;
-}
+/* CONFIG CARD */
+.config-card{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:2rem;margin-bottom:2rem;position:relative;overflow:hidden}
+.config-card::before{content:'';position:absolute;top:-60%;right:-10%;width:400px;height:400px;background:radial-gradient(ellipse,rgba(255,140,0,0.06) 0%,transparent 70%);pointer-events:none}
+.config-card h2{font-family:'Bebas Neue',cursive;font-size:2rem;letter-spacing:0.08em;color:var(--gold);margin-bottom:0.3rem}
+.config-card p{color:var(--muted);font-size:0.88rem;margin-bottom:1.5rem}
 
-.panel-title{
-  font-family:'JetBrains Mono',monospace;
-  font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;
-  color:var(--orange);margin-bottom:0.6rem;
-}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem}
+.fg-full{grid-column:1/-1}
+.flabel{font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem;display:block}
+.finput,.fselect{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:0.6rem 0.9rem;color:var(--text);font-family:'Barlow',sans-serif;font-size:0.9rem;outline:none;width:100%;transition:border-color 0.2s}
+.finput:focus,.fselect:focus{border-color:var(--orange)}
+.fselect option{background:var(--bg2)}
+.finput::placeholder{color:var(--muted)}
 
-/* API CONFIG */
-.api-section{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:10px;padding:1rem;
-}
-.api-row{display:flex;flex-direction:column;gap:0.3rem;margin-bottom:0.8rem}
-.api-row:last-child{margin-bottom:0}
-.api-label{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase}
-.api-input{
-  background:var(--bg3);border:1px solid var(--border);
-  border-radius:6px;padding:0.5rem 0.7rem;
-  color:var(--text);font-family:'JetBrains Mono',monospace;font-size:0.75rem;
-  outline:none;width:100%;transition:border-color 0.2s;
-}
-.api-input:focus{border-color:var(--orange)}
-.api-input::placeholder{color:var(--muted)}
-
-/* CONFIG */
-.config-section{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:10px;padding:1rem;
-}
-.config-row{display:flex;flex-direction:column;gap:0.3rem;margin-bottom:0.8rem}
-.config-row:last-child{margin-bottom:0}
-.config-label{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase}
-.config-select,.config-input{
-  background:var(--bg3);border:1px solid var(--border);
-  border-radius:6px;padding:0.5rem 0.7rem;
-  color:var(--text);font-family:'Barlow',sans-serif;font-size:0.85rem;
-  outline:none;width:100%;transition:border-color 0.2s;
-}
-.config-select:focus,.config-input:focus{border-color:var(--orange)}
-.config-select option{background:var(--bg2)}
-
-/* PIPELINE STATUS */
-.pipeline{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:10px;padding:1rem;
-}
-.pipe-step{
-  display:flex;align-items:center;gap:0.7rem;
-  padding:0.5rem 0;
-  border-bottom:1px solid rgba(255,140,0,0.06);
-}
-.pipe-step:last-child{border-bottom:none}
-.pipe-icon{
-  width:28px;height:28px;border-radius:6px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:0.85rem;flex-shrink:0;
-  background:var(--bg3);border:1px solid var(--border);
-}
-.pipe-icon.done{background:rgba(0,230,118,0.1);border-color:rgba(0,230,118,0.3)}
-.pipe-icon.active{background:rgba(255,140,0,0.1);border-color:rgba(255,140,0,0.3);animation:iconpulse 1.5s infinite}
-.pipe-icon.error{background:rgba(255,60,60,0.1);border-color:rgba(255,60,60,0.3)}
-@keyframes iconpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,140,0,0.3)}50%{box-shadow:0 0 0 6px transparent}}
-.pipe-info{flex:1}
-.pipe-name{font-size:0.82rem;font-weight:600}
-.pipe-detail{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--muted)}
-.pipe-status{font-family:'JetBrains Mono',monospace;font-size:0.62rem;font-weight:700}
-.pipe-status.done{color:var(--green)}
-.pipe-status.active{color:var(--orange)}
-.pipe-status.idle{color:var(--muted)}
-.pipe-status.error{color:var(--red)}
-
-/* STATS */
-.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem}
-.stat-box{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:8px;padding:0.8rem;text-align:center;
-}
-.stat-val{font-family:'Bebas Neue',cursive;font-size:1.6rem;letter-spacing:0.05em;display:block}
-.stat-label{font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em}
-
-/* RIGHT PANEL */
-.right{padding:2rem;display:flex;flex-direction:column;gap:1.5rem}
-
-/* BIG GENERATE BUTTON */
-.gen-hero{
-  background:linear-gradient(135deg,#1a0900,#0f0600);
-  border:1px solid var(--border2);
-  border-radius:16px;padding:2.5rem;
-  text-align:center;position:relative;overflow:hidden;
-}
-.gen-hero::before{
-  content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);
-  width:400px;height:300px;
-  background:radial-gradient(ellipse,rgba(255,140,0,0.08) 0%,transparent 70%);
-  pointer-events:none;
-}
-.gen-hero h2{
-  font-family:'Bebas Neue',cursive;
-  font-size:2.5rem;letter-spacing:0.08em;
-  color:var(--gold);margin-bottom:0.3rem;
-}
-.gen-hero p{color:var(--muted);font-size:0.9rem;margin-bottom:2rem}
-.btn-auto{
-  background:linear-gradient(135deg,var(--orange),#cc5500);
-  color:#000;border:none;
-  padding:1rem 3rem;border-radius:3rem;
-  font-family:'Bebas Neue',cursive;
-  font-size:1.4rem;letter-spacing:0.1em;
-  cursor:pointer;
-  box-shadow:0 8px 32px rgba(255,140,0,0.35);
-  transition:all 0.3s;
-  position:relative;z-index:1;
-}
-.btn-auto:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(255,140,0,0.5)}
-.btn-auto:disabled{opacity:0.4;cursor:not-allowed;transform:none}
-.btn-auto .spin{animation:spin 1s linear infinite;display:inline-block}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* PROGRESS */
-.progress-section{display:none}
-.progress-section.show{display:block}
-.progress-bar-wrap{
-  background:var(--bg3);border-radius:3rem;height:8px;
-  margin:1rem 0;overflow:hidden;
-}
-.progress-bar{
-  height:100%;border-radius:3rem;
-  background:linear-gradient(90deg,var(--orange),var(--gold));
-  width:0%;transition:width 0.4s ease;
-  box-shadow:0 0 12px rgba(255,140,0,0.5);
-}
-.progress-steps{display:flex;justify-content:space-between;margin-top:0.5rem}
-.pstep{
-  font-family:'JetBrains Mono',monospace;font-size:0.62rem;
-  color:var(--muted);text-align:center;flex:1;
-  transition:color 0.3s;
-}
-.pstep.done{color:var(--green)}
-.pstep.active{color:var(--orange)}
-
-/* OUTPUT TABS */
-.out-tabs{display:flex;gap:0.4rem;border-bottom:1px solid var(--border)}
-.out-tab{
-  padding:0.5rem 1.2rem;
-  font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;
-  letter-spacing:0.06em;text-transform:uppercase;
-  cursor:pointer;color:var(--muted);
-  border-bottom:2px solid transparent;margin-bottom:-1px;
+/* CANTIDAD SELECTOR */
+.cant-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:0.5rem;margin-bottom:1.5rem}
+.cant-btn{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;padding:0.7rem;text-align:center;cursor:pointer;
   transition:all 0.2s;
 }
-.out-tab:hover{color:var(--text)}
-.out-tab.active{color:var(--orange);border-bottom-color:var(--orange)}
+.cant-btn:hover,.cant-btn.sel{background:rgba(255,140,0,0.12);border-color:var(--orange)}
+.cant-btn.sel{box-shadow:0 0 12px rgba(255,140,0,0.2)}
+.cant-num{font-family:'Bebas Neue',cursive;font-size:1.8rem;color:var(--gold);display:block;line-height:1}
+.cant-label{font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--muted)}
 
-.out-panel{display:none;padding-top:1.2rem}
-.out-panel.active{display:block}
+/* TEMAS CHECKBOXES */
+.temas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0.5rem;margin-bottom:1.5rem}
+.tema-check{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;padding:0.6rem 0.8rem;cursor:pointer;
+  display:flex;align-items:center;gap:0.6rem;
+  transition:all 0.2s;font-size:0.85rem;
+}
+.tema-check:hover,.tema-check.sel{border-color:var(--orange);background:rgba(255,140,0,0.08)}
+.tema-check.sel .tcheck{background:var(--orange);border-color:var(--orange)}
+.tcheck{width:14px;height:14px;border-radius:3px;border:1.5px solid var(--muted);flex-shrink:0;transition:all 0.2s;display:flex;align-items:center;justify-content:center}
+.tcheck::after{content:'✓';font-size:0.65rem;color:#000;display:none}
+.tema-check.sel .tcheck::after{display:block}
 
-/* OUTPUT BOX */
-.out-box{
+/* BIG BUTTON */
+.btn-fabrica{
+  background:linear-gradient(135deg,var(--orange),#b85500);
+  color:#000;border:none;padding:1rem 2.5rem;border-radius:3rem;
+  font-family:'Bebas Neue',cursive;font-size:1.5rem;letter-spacing:0.1em;
+  cursor:pointer;box-shadow:0 8px 32px rgba(255,140,0,0.35);
+  transition:all 0.3s;display:inline-flex;align-items:center;gap:0.6rem;
+}
+.btn-fabrica:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(255,140,0,0.5)}
+.btn-fabrica:disabled{opacity:0.4;cursor:not-allowed;transform:none}
+.spin{animation:spin 1s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* PROGRESS OVERALL */
+.prog-overall{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;margin-bottom:1.5rem;display:none}
+.prog-overall.show{display:block}
+.prog-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem}
+.prog-title{font-family:'Bebas Neue',cursive;font-size:1.2rem;letter-spacing:0.06em;color:var(--orange)}
+.prog-count{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--muted)}
+.prog-bar-wrap{background:var(--bg3);border-radius:3rem;height:6px;overflow:hidden;margin-bottom:0.5rem}
+.prog-bar{height:100%;border-radius:3rem;background:linear-gradient(90deg,var(--orange),var(--gold));width:0%;transition:width 0.5s ease;box-shadow:0 0 10px rgba(255,140,0,0.4)}
+.prog-log{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--muted)}
+
+/* VIDEO CARDS GRID */
+.videos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.2rem;margin-bottom:2rem}
+
+/* SINGLE VIDEO CARD */
+.vcard{
   background:var(--card);border:1px solid var(--border);
-  border-radius:10px;padding:1.2rem;
-  font-size:0.9rem;line-height:1.7;
-  white-space:pre-wrap;
-  max-height:400px;overflow-y:auto;
+  border-radius:12px;overflow:hidden;
+  transition:border-color 0.3s,transform 0.3s;
+  animation:cardIn 0.4s ease both;
 }
-.out-box.script{font-family:'Barlow',sans-serif}
-.out-box.mono{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--blue)}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.vcard:hover{border-color:var(--border2);transform:translateY(-2px)}
+.vcard.generating{border-color:rgba(255,140,0,0.3)}
+.vcard.done{border-color:rgba(0,230,118,0.2)}
+.vcard.error{border-color:rgba(255,60,60,0.2)}
 
-.out-title{
-  font-family:'Bebas Neue',cursive;
-  font-size:1.6rem;letter-spacing:0.05em;
-  color:var(--gold);margin-bottom:0.8rem;
+.vcard-header{
+  padding:0.8rem 1rem;
+  background:rgba(255,140,0,0.05);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
 }
-.out-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.8rem}
-.tag{
-  background:rgba(255,140,0,0.1);border:1px solid rgba(255,140,0,0.2);
-  border-radius:4px;padding:2px 8px;
-  font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--orange);
-}
+.vcard-num{font-family:'Bebas Neue',cursive;font-size:1.1rem;color:var(--orange);letter-spacing:0.06em}
+.vcard-status{font-family:'JetBrains Mono',monospace;font-size:0.62rem;font-weight:700;padding:2px 8px;border-radius:3px}
+.vcard-status.pending{background:rgba(106,96,112,0.2);color:var(--muted)}
+.vcard-status.generating{background:rgba(255,140,0,0.15);color:var(--orange);animation:pulse 1.5s infinite}
+.vcard-status.done{background:rgba(0,230,118,0.12);color:var(--green)}
+.vcard-status.error{background:rgba(255,60,60,0.12);color:var(--red)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
 
-/* PICTORY SECTION */
-.pictory-card{
-  background:var(--card);border:1px solid var(--border2);
-  border-radius:12px;padding:1.5rem;
-}
-.pictory-card h3{
-  font-family:'Bebas Neue',cursive;font-size:1.3rem;
-  letter-spacing:0.06em;color:var(--orange);margin-bottom:0.5rem;
-}
-.pictory-steps{display:flex;flex-direction:column;gap:0.6rem;margin:1rem 0}
-.pstep-item{
-  display:flex;align-items:flex-start;gap:0.8rem;
-  background:var(--bg3);border-radius:8px;padding:0.8rem;
-}
-.pstep-num{
-  width:24px;height:24px;border-radius:50%;
-  background:rgba(255,140,0,0.15);border:1px solid rgba(255,140,0,0.3);
-  display:flex;align-items:center;justify-content:center;
-  font-family:'JetBrains Mono',monospace;font-size:0.7rem;font-weight:700;color:var(--orange);
-  flex-shrink:0;
-}
-.pstep-text{font-size:0.85rem;color:var(--muted)}
-.pstep-text strong{color:var(--text)}
+.vcard-body{padding:1rem}
+.vcard-titulo{font-family:'Bebas Neue',cursive;font-size:1.1rem;letter-spacing:0.04em;color:var(--gold);line-height:1.2;margin-bottom:0.6rem;min-height:2.5rem}
+.vcard-tipo{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--muted);margin-bottom:0.8rem}
+.vcard-preview{font-size:0.82rem;color:var(--muted);line-height:1.5;max-height:60px;overflow:hidden;position:relative;margin-bottom:0.8rem}
+.vcard-preview::after{content:'';position:absolute;bottom:0;left:0;right:0;height:20px;background:linear-gradient(transparent,var(--card))}
 
-.btn-copy{
-  background:var(--bg3);border:1px solid var(--border2);
-  color:var(--orange);padding:0.55rem 1.2rem;border-radius:6px;
-  font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;
-  cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:0.4rem;
-}
-.btn-copy:hover{background:rgba(255,140,0,0.1)}
+.vcard-loading{padding:1rem;text-align:center}
+.vcard-loading-bar{height:3px;background:var(--bg3);border-radius:3rem;overflow:hidden;margin:0.5rem 0}
+.vcard-loading-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--gold));border-radius:3rem;animation:loadfill 2s ease infinite}
+@keyframes loadfill{0%{width:0%}60%{width:85%}100%{width:100%}}
+.vcard-loading-text{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--muted)}
 
-.btn-pictory{
-  background:linear-gradient(135deg,#1a4a8a,#0d2a5a);
-  color:#fff;border:none;padding:0.7rem 1.5rem;border-radius:8px;
-  font-family:'Barlow',sans-serif;font-size:0.9rem;font-weight:700;
-  cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:0.5rem;
-  text-decoration:none;
-}
-.btn-pictory:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(26,74,138,0.4)}
-
-/* HISTORY */
-.history-list{display:flex;flex-direction:column;gap:0.8rem}
-.hist-item{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:10px;padding:1rem;
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  transition:border-color 0.2s;
-}
-.hist-item:hover{border-color:var(--border2)}
-.hist-title{font-size:0.88rem;font-weight:600;margin-bottom:0.2rem}
-.hist-meta{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--muted)}
-.hist-badge{
+.vcard-actions{display:flex;gap:0.4rem;flex-wrap:wrap}
+.vbtn{
+  background:var(--bg3);border:1px solid var(--border);
+  color:var(--text);padding:0.35rem 0.7rem;border-radius:5px;
   font-family:'JetBrains Mono',monospace;font-size:0.65rem;font-weight:700;
-  padding:2px 8px;border-radius:3px;flex-shrink:0;
+  cursor:pointer;transition:all 0.2s;
 }
-.hist-badge.done{background:rgba(0,230,118,0.1);color:var(--green);border:1px solid rgba(0,230,118,0.2)}
-.hist-badge.pending{background:rgba(255,140,0,0.1);color:var(--orange);border:1px solid rgba(255,140,0,0.2)}
+.vbtn:hover{border-color:var(--orange);color:var(--orange)}
+.vbtn.green{border-color:rgba(0,230,118,0.2);color:var(--green)}
+.vbtn.green:hover{background:rgba(0,230,118,0.08)}
 
-/* SCHEDULE */
-.schedule-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:0.5rem}
-.sday{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:8px;padding:0.6rem 0.4rem;text-align:center;
-}
-.sday-name{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--muted);text-transform:uppercase;margin-bottom:0.4rem}
-.sday-count{font-family:'Bebas Neue',cursive;font-size:1.4rem;color:var(--gold)}
-.sday-type{font-size:0.62rem;color:var(--muted)}
+/* EXPAND MODAL */
+.modal{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,0.9);display:none;align-items:center;justify-content:center;padding:2rem}
+.modal.open{display:flex}
+.modal-box{background:var(--bg2);border:1px solid var(--border2);border-radius:16px;width:100%;max-width:700px;max-height:90vh;overflow-y:auto;animation:modalIn 0.3s ease}
+@keyframes modalIn{from{transform:scale(0.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-header{padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;position:sticky;top:0;background:var(--bg2);z-index:1}
+.modal-titulo{font-family:'Bebas Neue',cursive;font-size:1.4rem;letter-spacing:0.04em;color:var(--gold);flex:1;padding-right:1rem}
+.modal-close{background:none;border:1px solid var(--border);color:var(--muted);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:0.9rem;flex-shrink:0;transition:all 0.2s}
+.modal-close:hover{border-color:var(--orange);color:var(--orange)}
+.modal-body{padding:1.5rem;display:flex;flex-direction:column;gap:1.2rem}
+.msec-label{font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--orange);margin-bottom:0.5rem}
+.msec-box{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:1rem;font-size:0.88rem;line-height:1.7;white-space:pre-wrap;max-height:300px;overflow-y:auto}
+.mtags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.mtag{background:rgba(255,140,0,0.1);border:1px solid rgba(255,140,0,0.2);border-radius:4px;padding:2px 8px;font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--orange)}
+.modal-actions{display:flex;gap:0.6rem;flex-wrap:wrap;padding:0 1.5rem 1.5rem}
+
+/* STATS BAR */
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
+.sbox{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center}
+.sbox-val{font-family:'Bebas Neue',cursive;font-size:2rem;letter-spacing:0.04em;display:block}
+.sbox-label{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em}
+
+/* EXPORT */
+.export-bar{background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:1.2rem;display:none;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.export-bar.show{display:flex}
+.export-title{font-family:'Bebas Neue',cursive;font-size:1.1rem;color:var(--orange)}
+.export-btns{display:flex;gap:0.6rem;flex-wrap:wrap}
+.ebtn{background:var(--bg3);border:1px solid var(--border2);color:var(--orange);padding:0.5rem 1.1rem;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;cursor:pointer;transition:all 0.2s}
+.ebtn:hover{background:rgba(255,140,0,0.1)}
 
 /* TOAST */
-.toast{
-  position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;
-  background:var(--bg2);border:1px solid var(--border2);
-  border-radius:10px;padding:0.8rem 1.2rem;
-  font-family:'JetBrains Mono',monospace;font-size:0.78rem;
-  transform:translateY(60px);opacity:0;
-  transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);
-  max-width:300px;
-}
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:0.8rem 1.2rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;transform:translateY(60px);opacity:0;transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);max-width:280px}
 .toast.show{transform:translateY(0);opacity:1}
 
-@media(max-width:880px){.grid{grid-template-columns:1fr}.left{position:static;height:auto}}
+@media(max-width:600px){.cant-grid{grid-template-columns:repeat(3,1fr)}.stats-bar{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">El Gran <span>Secreto</span></div>
-  <div class="header-status">
-    <div class="live-badge"><span class="live-dot"></span>AUTOMATIZACIÓN ACTIVA</div>
-  </div>
+  <div class="logo">El Gran <span>Secreto</span> — Fábrica</div>
+  <div class="hbadge"><span class="hdot"></span>IA ACTIVA</div>
 </header>
 
-<div class="grid">
-
-<!-- LEFT -->
-<div class="left">
-
-  <!-- API KEYS -->
-  <div>
-    <div class="panel-title">🔑 API Keys</div>
-    <div class="api-section">
-      <div class="api-row">
-        <div class="api-label">Claude (Guiones)</div>
-        <input class="api-input" id="claude-key" type="password" placeholder="sk-ant-...">
-      </div>
-      <div class="api-row">
-        <div class="api-label">ElevenLabs (Voz)</div>
-        <input class="api-input" id="eleven-key" type="password" placeholder="xi_...">
-      </div>
-      <div class="api-row">
-        <div class="api-label">Pictory (Video)</div>
-        <input class="api-input" id="pictory-key" type="password" placeholder="Tu API key de Pictory">
-      </div>
-    </div>
-  </div>
+<div class="wrap">
 
   <!-- CONFIG -->
-  <div>
-    <div class="panel-title">⚙️ Configuración</div>
-    <div class="config-section">
-      <div class="config-row">
-        <div class="config-label">Tipo de Video</div>
-        <select class="config-select" id="video-type">
-          <option value="short">Short (55-60 seg)</option>
-          <option value="largo">Video largo (20 min)</option>
-          <option value="ambos">Short + Video largo</option>
+  <div class="config-card">
+    <h2>⚡ Fábrica de Videos Masiva</h2>
+    <p>Genera múltiples guiones a la vez — Claude crea todos en paralelo</p>
+
+    <div class="form-grid">
+      <div>
+        <label class="flabel">API Key de Claude</label>
+        <input class="finput" id="claude-key" type="password" placeholder="sk-ant-...">
+      </div>
+      <div>
+        <label class="flabel">Tipo de Video</label>
+        <select class="fselect" id="video-type">
+          <option value="short">Shorts (55-60 seg)</option>
+          <option value="largo">Video Largo (20 min)</option>
+          <option value="mix">Mix (mitad y mitad)</option>
         </select>
       </div>
-      <div class="config-row">
-        <div class="config-label">Tipo de Misterio</div>
-        <select class="config-select" id="misterio-type">
-          <option>Conspiración gubernamental</option>
-          <option>Caso sin resolver</option>
-          <option>Fenómeno sobrenatural</option>
-          <option>Misterio del universo</option>
-          <option>Experimento secreto</option>
-          <option>Lugar misterioso</option>
-          <option>Sorpréndeme</option>
+      <div>
+        <label class="flabel">Idioma/Audiencia</label>
+        <select class="fselect" id="audiencia">
+          <option>México</option>
+          <option>Latinoamérica general</option>
+          <option>España</option>
         </select>
-      </div>
-      <div class="config-row">
-        <div class="config-label">Tema (opcional)</div>
-        <input class="config-input" id="tema-input" placeholder="ej: Área 51, Bermudas...">
-      </div>
-      <div class="config-row">
-        <div class="config-label">Voz ElevenLabs ID</div>
-        <input class="config-input" id="voice-id" value="pNInz6obpgDQGcFmaJgB" placeholder="Voice ID">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--muted);margin-top:3px">Adam (default) — cámbialo en ElevenLabs</div>
       </div>
     </div>
-  </div>
 
-  <!-- PIPELINE STATUS -->
-  <div>
-    <div class="panel-title">🔄 Pipeline</div>
-    <div class="pipeline">
-      <div class="pipe-step">
-        <div class="pipe-icon" id="pi-1">🧠</div>
-        <div class="pipe-info">
-          <div class="pipe-name">Claude IA</div>
-          <div class="pipe-detail">Genera guión completo</div>
-        </div>
-        <div class="pipe-status idle" id="ps-1">IDLE</div>
-      </div>
-      <div class="pipe-step">
-        <div class="pipe-icon" id="pi-2">🎙️</div>
-        <div class="pipe-info">
-          <div class="pipe-name">ElevenLabs</div>
-          <div class="pipe-detail">Convierte a voz MP3</div>
-        </div>
-        <div class="pipe-status idle" id="ps-2">IDLE</div>
-      </div>
-      <div class="pipe-step">
-        <div class="pipe-icon" id="pi-3">🎬</div>
-        <div class="pipe-info">
-          <div class="pipe-name">Pictory AI</div>
-          <div class="pipe-detail">Genera video completo</div>
-        </div>
-        <div class="pipe-status idle" id="ps-3">IDLE</div>
-      </div>
-      <div class="pipe-step">
-        <div class="pipe-icon" id="pi-4">📤</div>
-        <div class="pipe-info">
-          <div class="pipe-name">YouTube</div>
-          <div class="pipe-detail">Listo para subir</div>
-        </div>
-        <div class="pipe-status idle" id="ps-4">IDLE</div>
+    <!-- CANTIDAD -->
+    <label class="flabel">¿Cuántos videos generar?</label>
+    <div class="cant-grid" id="cant-grid">
+      <div class="cant-btn" onclick="setCant(this,1)"><span class="cant-num">1</span><span class="cant-label">video</span></div>
+      <div class="cant-btn sel" onclick="setCant(this,3)"><span class="cant-num">3</span><span class="cant-label">videos</span></div>
+      <div class="cant-btn" onclick="setCant(this,5)"><span class="cant-num">5</span><span class="cant-label">videos</span></div>
+      <div class="cant-btn" onclick="setCant(this,7)"><span class="cant-num">7</span><span class="cant-label">videos</span></div>
+      <div class="cant-btn" onclick="setCant(this,10)"><span class="cant-num">10</span><span class="cant-label">videos</span></div>
+      <div class="cant-btn" onclick="setCant(this,14)"><span class="cant-num">14</span><span class="cant-label">semana</span></div>
+    </div>
+
+    <!-- TEMAS -->
+    <label class="flabel">Temas a incluir (elige varios)</label>
+    <div class="temas-grid" id="temas-grid">
+      <div class="tema-check sel" onclick="toggleTema(this)" data-tema="conspiración gubernamental">🕵️ Conspiraciones</div>
+      <div class="tema-check sel" onclick="toggleTema(this)" data-tema="caso sin resolver">🔍 Casos Reales</div>
+      <div class="tema-check sel" onclick="toggleTema(this)" data-tema="fenómeno sobrenatural">👻 Sobrenatural</div>
+      <div class="tema-check" onclick="toggleTema(this)" data-tema="misterio del universo">🌌 Universo</div>
+      <div class="tema-check" onclick="toggleTema(this)" data-tema="experimento secreto">🧪 Experimentos</div>
+      <div class="tema-check" onclick="toggleTema(this)" data-tema="lugar misterioso">🗺️ Lugares</div>
+      <div class="tema-check" onclick="toggleTema(this)" data-tema="criatura inexplicable">🐉 Criaturas</div>
+      <div class="tema-check" onclick="toggleTema(this)" data-tema="tecnología oculta">🤖 Tecnología</div>
+      <div class="tema-check" onclick="toggleTema(this)" data-tema="profecía o predicción">🔮 Profecías</div>
+      <div class="tema-check" onclick="toggleTema(this)" data-tema="desaparición misteriosa">👤 Desapariciones</div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+      <button class="btn-fabrica" id="btn-gen" onclick="generarTodos()">
+        ⚡ GENERAR TODOS
+      </button>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--muted)">
+        <span id="cant-display">3</span> videos · ~<span id="tiempo-display">90</span> segundos
       </div>
     </div>
   </div>
 
   <!-- STATS -->
-  <div>
-    <div class="panel-title">📊 Estadísticas</div>
-    <div class="stats-row">
-      <div class="stat-box"><span class="stat-val" style="color:var(--gold)" id="st-total">0</span><span class="stat-label">Videos Total</span></div>
-      <div class="stat-box"><span class="stat-val" style="color:var(--green)" id="st-hoy">0</span><span class="stat-label">Hoy</span></div>
-      <div class="stat-box"><span class="stat-val" style="color:var(--orange)" id="st-shorts">0</span><span class="stat-label">Shorts</span></div>
-      <div class="stat-box"><span class="stat-val" style="color:var(--blue)" id="st-largos">0</span><span class="stat-label">Largos</span></div>
-    </div>
-  </div>
-
-</div>
-
-<!-- RIGHT -->
-<div class="right">
-
-  <!-- GENERATE HERO -->
-  <div class="gen-hero">
-    <h2>👁️ Generar Video Automático</h2>
-    <p>Claude genera el guión → ElevenLabs hace la voz → Pictory crea el video</p>
-    <button class="btn-auto" id="btn-gen" onclick="runPipeline()">
-      ⚡ GENERAR AHORA
-    </button>
+  <div class="stats-bar">
+    <div class="sbox"><span class="sbox-val" style="color:var(--gold)" id="st-total">0</span><span class="sbox-label">Generados</span></div>
+    <div class="sbox"><span class="sbox-val" style="color:var(--green)" id="st-listos">0</span><span class="sbox-label">Listos</span></div>
+    <div class="sbox"><span class="sbox-val" style="color:var(--orange)" id="st-shorts">0</span><span class="sbox-label">Shorts</span></div>
+    <div class="sbox"><span class="sbox-val" style="color:var(--blue)" id="st-largos">0</span><span class="sbox-label">Largos</span></div>
   </div>
 
   <!-- PROGRESS -->
-  <div class="progress-section" id="progress-section">
-    <div class="panel-title">Progreso del pipeline</div>
-    <div class="progress-bar-wrap"><div class="progress-bar" id="prog-bar"></div></div>
-    <div class="progress-steps">
-      <div class="pstep" id="pst-1">🧠 Guión</div>
-      <div class="pstep" id="pst-2">🎙 Voz</div>
-      <div class="pstep" id="pst-3">🎬 Video</div>
-      <div class="pstep" id="pst-4">✅ Listo</div>
+  <div class="prog-overall" id="prog-overall">
+    <div class="prog-header">
+      <div class="prog-title">🔄 Generando videos...</div>
+      <div class="prog-count" id="prog-count">0 / 0</div>
     </div>
-    <div id="progress-log" style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted);margin-top:0.8rem;min-height:20px"></div>
+    <div class="prog-bar-wrap"><div class="prog-bar" id="prog-bar"></div></div>
+    <div class="prog-log" id="prog-log">Iniciando...</div>
   </div>
 
-  <!-- OUTPUT -->
-  <div id="output-section" style="display:none">
-    <div class="out-tabs">
-      <div class="out-tab active" onclick="showTab('guion')">📝 Guión</div>
-      <div class="out-tab" onclick="showTab('seo')">🔍 SEO</div>
-      <div class="out-tab" onclick="showTab('pictory')">🎬 En Pictory</div>
-      <div class="out-tab" onclick="showTab('audio')">🎙 Audio</div>
-    </div>
-
-    <!-- TAB: GUION -->
-    <div class="out-panel active" id="tab-guion">
-      <div class="out-title" id="out-titulo">—</div>
-      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem">
-        <button class="btn-copy" onclick="copyText('out-guion-text')">📋 Copiar Guión</button>
-        <button class="btn-copy" onclick="copyText('out-titulo')">📋 Copiar Título</button>
-      </div>
-      <div class="out-box script" id="out-guion-text">—</div>
-    </div>
-
-    <!-- TAB: SEO -->
-    <div class="out-panel" id="tab-seo">
-      <div style="margin-bottom:1rem">
-        <div class="panel-title">Descripción SEO</div>
-        <div class="out-box" id="out-desc">—</div>
-        <button class="btn-copy" style="margin-top:0.6rem" onclick="copyText('out-desc')">📋 Copiar Descripción</button>
-      </div>
-      <div>
-        <div class="panel-title">Etiquetas</div>
-        <div class="out-tags" id="out-tags"></div>
-      </div>
-    </div>
-
-    <!-- TAB: PICTORY -->
-    <div class="out-panel" id="tab-pictory">
-      <div class="pictory-card">
-        <h3>🎬 Pasos para crear el video en Pictory</h3>
-        <p style="color:var(--muted);font-size:0.85rem">Ya tienes el guión listo. Sigue estos pasos:</p>
-        <div class="pictory-steps">
-          <div class="pstep-item">
-            <div class="pstep-num">1</div>
-            <div class="pstep-text">Abre <strong>pictory.ai</strong> → clic en <strong>"Script to Video"</strong></div>
-          </div>
-          <div class="pstep-item">
-            <div class="pstep-num">2</div>
-            <div class="pstep-text">Pega el guión con el botón de abajo → elige idioma <strong>Español</strong></div>
-          </div>
-          <div class="pstep-item">
-            <div class="pstep-num">3</div>
-            <div class="pstep-text">Selecciona voz: <strong>Miguel (es-MX)</strong> o cualquier voz masculina española</div>
-          </div>
-          <div class="pstep-item">
-            <div class="pstep-num">4</div>
-            <div class="pstep-text">Estilo visual: <strong>Dark Cinematic</strong> · Relación: <strong>9:16</strong> para Shorts</div>
-          </div>
-          <div class="pstep-item">
-            <div class="pstep-num">5</div>
-            <div class="pstep-text">Clic <strong>"Proceed"</strong> → espera 3-5 min → descarga y sube a YouTube</div>
-          </div>
-        </div>
-        <div style="display:flex;gap:0.8rem;flex-wrap:wrap">
-          <button class="btn-copy" onclick="copyPictoryScript()">📋 Copiar Guión para Pictory</button>
-          <a href="https://pictory.ai" target="_blank" class="btn-pictory">🎬 Abrir Pictory →</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB: AUDIO -->
-    <div class="out-panel" id="tab-audio">
-      <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.2rem">
-        <div class="panel-title" style="margin-bottom:0.8rem">Estado del Audio</div>
-        <div id="audio-status" style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--muted)">
-          Configura tu API Key de ElevenLabs para generar audio automáticamente.
-        </div>
-        <div id="audio-player" style="display:none;margin-top:1rem">
-          <audio id="audio-el" controls style="width:100%;border-radius:6px"></audio>
-          <a id="audio-download" href="#" download="ElGranSecreto_voz.mp3" class="btn-copy" style="margin-top:0.8rem;display:inline-flex">⬇ Descargar MP3</a>
-        </div>
-      </div>
+  <!-- EXPORT BAR -->
+  <div class="export-bar" id="export-bar">
+    <div class="export-title">✅ <span id="export-count">0</span> videos listos</div>
+    <div class="export-btns">
+      <button class="ebtn" onclick="exportarTodo()">📋 Copiar Todo</button>
+      <button class="ebtn" onclick="exportarDocx()">📄 Descargar Word</button>
+      <button class="ebtn" onclick="abrirCapCut()">🎬 Abrir CapCut</button>
     </div>
   </div>
 
-  <!-- SCHEDULE -->
-  <div>
-    <div class="panel-title" style="margin-bottom:0.8rem">📅 Plan Semanal — El Gran Secreto</div>
-    <div class="schedule-grid">
-      <div class="sday"><div class="sday-name">LUN</div><div class="sday-count" style="color:var(--red)">1</div><div class="sday-type">Short</div></div>
-      <div class="sday"><div class="sday-name">MAR</div><div class="sday-count" style="color:var(--gold)">1</div><div class="sday-type">Largo</div></div>
-      <div class="sday"><div class="sday-name">MIÉ</div><div class="sday-count" style="color:var(--red)">1</div><div class="sday-type">Short</div></div>
-      <div class="sday"><div class="sday-name">JUE</div><div class="sday-count" style="color:var(--gold)">1</div><div class="sday-type">Largo</div></div>
-      <div class="sday"><div class="sday-name">VIE</div><div class="sday-count" style="color:var(--red)">2</div><div class="sday-type">Shorts</div></div>
-      <div class="sday"><div class="sday-name">SÁB</div><div class="sday-count" style="color:var(--gold)">1</div><div class="sday-type">Largo</div></div>
-      <div class="sday"><div class="sday-name">DOM</div><div class="sday-count" style="color:var(--muted)">—</div><div class="sday-type">Descanso</div></div>
-    </div>
-  </div>
-
-  <!-- HISTORY -->
-  <div>
-    <div class="panel-title" style="margin-bottom:0.8rem">📋 Historial de Videos Generados</div>
-    <div class="history-list" id="history-list">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted);text-align:center;padding:1.5rem">
-        Genera tu primer video para ver el historial
-      </div>
-    </div>
-  </div>
+  <!-- VIDEOS GRID -->
+  <div class="videos-grid" id="videos-grid"></div>
 
 </div>
+
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-titulo" id="m-titulo">—</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <div class="msec-label">⚡ Hook — Primeros 5 segundos</div>
+        <div class="msec-box" id="m-hook">—</div>
+      </div>
+      <div>
+        <div class="msec-label">📝 Guión Completo</div>
+        <div class="msec-box" id="m-guion">—</div>
+      </div>
+      <div>
+        <div class="msec-label">📄 Descripción SEO</div>
+        <div class="msec-box" id="m-desc">—</div>
+      </div>
+      <div>
+        <div class="msec-label">🖼️ Idea de Miniatura</div>
+        <div class="msec-box" id="m-miniatura">—</div>
+      </div>
+      <div>
+        <div class="msec-label">🏷️ Etiquetas</div>
+        <div class="mtags" id="m-tags"></div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="vbtn" onclick="copiarModal()">📋 Copiar Guión</button>
+      <button class="vbtn green" onclick="abrirCapCut()">🎬 Abrir CapCut</button>
+      <button class="vbtn" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-let currentScript = '';
-let totalVideos = 0, hoyVideos = 0, shortsCount = 0, largosCount = 0;
-const history = [];
+let cantidad = 3;
+let temasSeleccionados = ['conspiración gubernamental','caso sin resolver','fenómeno sobrenatural'];
+let videosData = [];
+let listos = 0, shorts = 0, largos = 0;
 
-// ── PIPELINE ──────────────────────────────────────
-async function runPipeline() {
+function setCant(el, n) {
+  document.querySelectorAll('.cant-btn').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+  cantidad = n;
+  document.getElementById('cant-display').textContent = n;
+  document.getElementById('tiempo-display').textContent = Math.ceil(n * 30);
+}
+
+function toggleTema(el) {
+  el.classList.toggle('sel');
+  const tema = el.dataset.tema;
+  if (el.classList.contains('sel')) {
+    temasSeleccionados.push(tema);
+  } else {
+    temasSeleccionados = temasSeleccionados.filter(t => t !== tema);
+  }
+}
+
+// ── GENERAR TODOS ──────────────────────────────
+async function generarTodos() {
+  const key = document.getElementById('claude-key').value.trim();
+  if (!key) { toast('⚠️ Pon tu API Key de Claude primero'); return; }
+  if (temasSeleccionados.length === 0) { toast('⚠️ Elige al menos un tema'); return; }
+
   const btn = document.getElementById('btn-gen');
   btn.disabled = true;
   btn.innerHTML = '<span class="spin">⚙️</span> GENERANDO...';
 
-  showProgress(true);
-  resetPipeline();
+  videosData = [];
+  listos = 0; shorts = 0; largos = 0;
+  updateStats();
 
-  try {
-    // STEP 1 — GUIÓN
-    await stepStart(1, '🧠', 'Generando guión con Claude...');
-    const videoData = await generateScript();
-    await stepDone(1);
+  // Mostrar progress y grid vacío
+  document.getElementById('prog-overall').classList.add('show');
+  document.getElementById('export-bar').classList.remove('show');
+  setProgreso(0, `Preparando ${cantidad} videos...`);
 
-    // STEP 2 — VOZ
-    await stepStart(2, '🎙️', 'Generando voz con ElevenLabs...');
-    await generateVoice(videoData.guion);
-    await stepDone(2);
+  // Crear cards vacías
+  const grid = document.getElementById('videos-grid');
+  grid.innerHTML = '';
+  const tipo = document.getElementById('video-type').value;
 
-    // STEP 3 — VIDEO
-    await stepStart(3, '🎬', 'Enviando a Pictory para crear video...');
-    await sendToPictory(videoData);
-    await stepDone(3);
-
-    // STEP 4 — LISTO
-    await stepStart(4, '📤', '¡Video listo para subir a YouTube!');
-    await stepDone(4);
-
-    setProgress(100);
-    showOutput(videoData);
-    addHistory(videoData);
-    updateStats();
-    toast('🎬 ¡Video generado y listo para YouTube!');
-
-  } catch(err) {
-    console.error(err);
-    toast('⚠️ ' + (err.message || 'Error en el pipeline'));
+  for (let i = 0; i < cantidad; i++) {
+    const temaIdx = i % temasSeleccionados.length;
+    const tema = temasSeleccionados[temaIdx];
+    const esShort = tipo === 'short' || (tipo === 'mix' && i % 2 === 0);
+    const tipoVideo = esShort ? 'Short' : 'Largo';
+    grid.innerHTML += crearCardVacia(i+1, tema, tipoVideo);
+    videosData.push({ id: i+1, tema, tipo: tipoVideo, status: 'pending', data: null });
   }
+
+  // Generar en paralelo (máximo 3 a la vez)
+  const batchSize = 3;
+  for (let i = 0; i < cantidad; i += batchSize) {
+    const batch = videosData.slice(i, i + batchSize);
+    await Promise.all(batch.map(v => generarVideo(v, key)));
+    const done = Math.min(i + batchSize, cantidad);
+    setProgreso((done / cantidad) * 100, `${done} de ${cantidad} videos completados`);
+    document.getElementById('prog-count').textContent = `${done} / ${cantidad}`;
+  }
+
+  setProgreso(100, `¡${cantidad} videos generados!`);
+  document.getElementById('export-bar').classList.add('show');
+  document.getElementById('export-count').textContent = listos;
+  toast(`🎬 ¡${listos} videos generados! Listos para CapCut`);
 
   btn.disabled = false;
-  btn.innerHTML = '⚡ GENERAR OTRO';
+  btn.innerHTML = '⚡ GENERAR MÁS';
 }
 
-// ── STEP 1: CLAUDE ────────────────────────────────
-async function generateScript() {
-  const tipo = document.getElementById('misterio-type').value;
-  const tema = document.getElementById('tema-input').value.trim();
-  const formato = document.getElementById('video-type').value;
-  const claudeKey = document.getElementById('claude-key').value.trim();
+async function generarVideo(video, key) {
+  setCardStatus(video.id, 'generating');
+  const esShort = video.tipo === 'Short';
 
-  const duracion = formato === 'short' ? '55-60 segundos' : formato === 'largo' ? '18-22 minutos' : '55-60 segundos y también uno largo';
+  const prompt = `Eres el guionista de "El Gran Secreto", canal de misterios en español.
 
-  const prompt = `Eres el guionista del canal de YouTube "El Gran Secreto" — canal de misterios, conspiraciones y casos sin resolver en español latino.
+Genera un ${esShort ? 'Short de 55-60 segundos' : 'video largo de 18-20 minutos'} sobre: ${video.tema}
 
-Genera un video de ${duracion} sobre ${tema || 'un ' + tipo + ' viral y apasionante'}.
-
-Responde SOLO con JSON puro sin markdown:
+Elige un tema específico viral y diferente. Responde SOLO JSON puro:
 {
-  "titulo": "título viral máximo 60 caracteres con gancho extremo",
-  "guion": "guión completo narrado, con hook brutal los primeros 5 segundos, desarrollo con revelaciones, cierre con CTA a El Gran Secreto",
-  "descripcion": "descripción SEO 120 palabras con keywords naturales",
+  "titulo": "título viral máx 60 chars con gancho extremo",
+  "hook": "primeras 2-3 frases exactas para los primeros 5 segundos",
+  "guion": "${esShort ? 'guión completo de 55-60 segundos con hook brutal, desarrollo y CTA a El Gran Secreto' : 'guión completo de 18-20 minutos con intro, 5 secciones de desarrollo con datos impactantes, y cierre con CTA'}",
+  "descripcion": "descripción SEO 100 palabras con keywords",
   "tags": ["tag1","tag2","tag3","tag4","tag5","tag6","tag7","tag8"],
-  "hook": "primeras 2 frases exactas del video",
-  "miniatura": "descripción de la miniatura ideal",
-  "tipo": "${formato}"
+  "miniatura": "descripción detallada de la miniatura ideal: imagen, texto, colores",
+  "tipo": "${video.tipo}"
 }`;
 
-  setLog('Conectando con Claude IA...');
-
-  // Si tienen API key propia, úsala. Si no, usa la integrada del artifact
-  const headers = { 'Content-Type': 'application/json' };
-  if (claudeKey) headers['x-api-key'] = claudeKey;
-
-  const res = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers,
-    body: JSON.stringify({
-      model: 'claude-sonnet-4-20250514',
-      max_tokens: 3000,
-      messages: [{ role: 'user', content: prompt }]
-    })
-  });
-
-  const data = await res.json();
-  const raw = data.content.map(c => c.text || '').join('');
-  setLog('Guión generado ✓');
-
   try {
-    return JSON.parse(raw.replace(/```json|```/g, '').trim());
-  } catch(e) {
-    return {
-      titulo: raw.match(/"titulo"\s*:\s*"([^"]+)"/)?.[1] || 'Video El Gran Secreto',
-      guion: raw,
-      descripcion: '',
-      tags: ['misterio','conspiración','ElGranSecreto','inexplicable','viral'],
-      hook: '',
-      miniatura: '',
-      tipo: formato
-    };
-  }
-}
-
-// ── STEP 2: ELEVENLABS ────────────────────────────
-async function generateVoice(guion) {
-  const apiKey = document.getElementById('eleven-key').value.trim();
-  const voiceId = document.getElementById('voice-id').value.trim() || 'pNInz6obpgDQGcFmaJgB';
-
-  if (!apiKey) {
-    setLog('ElevenLabs: sin API key — saltando generación de audio');
-    document.getElementById('audio-status').textContent = 'Añade tu API key de ElevenLabs para generar audio automático.';
-    return;
-  }
-
-  setLog('Generando voz en ElevenLabs...');
-
-  try {
-    const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
-      headers: {
-        'xi-api-key': apiKey,
-        'Content-Type': 'application/json'
-      },
+      headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
       body: JSON.stringify({
-        text: guion.substring(0, 5000),
-        model_id: 'eleven_multilingual_v2',
-        voice_settings: { stability: 0.5, similarity_boost: 0.75 }
-      })
-    });
-
-    if (res.ok) {
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-      document.getElementById('audio-el').src = url;
-      document.getElementById('audio-download').href = url;
-      document.getElementById('audio-player').style.display = 'block';
-      document.getElementById('audio-status').textContent = '✅ Audio generado correctamente';
-      setLog('Audio generado ✓');
-    } else {
-      setLog('ElevenLabs: error en la solicitud — revisa tu API key');
-    }
-  } catch(e) {
-    setLog('ElevenLabs: ' + e.message);
-  }
-}
-
-// ── STEP 3: PICTORY ───────────────────────────────
-async function sendToPictory(videoData) {
-  const apiKey = document.getElementById('pictory-key').value.trim();
-
-  if (!apiKey) {
-    setLog('Pictory: sin API key — guión listo para pegar manualmente');
-    currentScript = videoData.guion;
-    return;
-  }
-
-  setLog('Enviando guión a Pictory...');
-
-  try {
-    const res = await fetch('https://api.pictory.ai/pictoryapis/v1/video/storyboard', {
-      method: 'POST',
-      headers: {
-        'Authorization': apiKey,
-        'Content-Type': 'application/json',
-        'X-Pictory-User-Id': 'el-gran-secreto'
-      },
-      body: JSON.stringify({
-        audio: { aiVoiceOver: { speaker: 'Jackson', speed: '100', amplifyLevel: '0' } },
-        language: 'es',
-        videoDescription: videoData.titulo,
-        scenes: videoData.guion.split('\n\n').filter(Boolean).map(text => ({
-          text, voiceOver: true, splitTextOnNewLine: true
-        })),
-        webhook: '',
-        brandLogo: { url: '', verticalAlignment: 'top', horizontalAlignment: 'left' }
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: esShort ? 1500 : 4000,
+        messages: [{ role: 'user', content: prompt }]
       })
     });
 
     const data = await res.json();
-    if (data.success) {
-      setLog('Pictory: video en proceso — ID: ' + data.data?.jobId);
-    } else {
-      setLog('Pictory: ' + (data.message || 'guión listo para pegar manualmente'));
+    if (data.error) throw new Error(data.error.message);
+
+    const raw = data.content.map(c => c.text || '').join('');
+    let parsed;
+    try { parsed = JSON.parse(raw.replace(/```json|```/g, '').trim()); }
+    catch(e) {
+      parsed = {
+        titulo: raw.match(/"titulo"\s*:\s*"([^"]+)"/)?.[1] || `Video ${video.id} — El Gran Secreto`,
+        hook: '', guion: raw, descripcion: '', tags: [], miniatura: '', tipo: video.tipo
+      };
     }
-  } catch(e) {
-    setLog('Pictory: guión listo para copiar manualmente');
+
+    video.data = parsed;
+    video.status = 'done';
+    listos++;
+    if (video.tipo === 'Short') shorts++; else largos++;
+    updateStats();
+    setCardDone(video.id, parsed);
+
+  } catch(err) {
+    video.status = 'error';
+    setCardError(video.id, err.message);
   }
-
-  currentScript = videoData.guion;
 }
 
-// ── UI HELPERS ────────────────────────────────────
-function showProgress(show) {
-  document.getElementById('progress-section').classList.toggle('show', show);
+// ── CARD HTML ─────────────────────────────────
+function crearCardVacia(n, tema, tipo) {
+  return `<div class="vcard" id="vcard-${n}">
+    <div class="vcard-header">
+      <div class="vcard-num">VIDEO #${n} · ${tipo.toUpperCase()}</div>
+      <div class="vcard-status pending" id="vstatus-${n}">EN ESPERA</div>
+    </div>
+    <div class="vcard-loading" id="vbody-${n}">
+      <div class="vcard-loading-text">🎯 Tema: ${tema}</div>
+      <div class="vcard-loading-bar"><div class="vcard-loading-fill"></div></div>
+      <div class="vcard-loading-text">Esperando turno...</div>
+    </div>
+  </div>`;
 }
 
-function setProgress(pct) {
-  document.getElementById('prog-bar').style.width = pct + '%';
+function setCardStatus(n, status) {
+  const card = document.getElementById(`vcard-${n}`);
+  const stat = document.getElementById(`vstatus-${n}`);
+  const body = document.getElementById(`vbody-${n}`);
+  card.className = `vcard ${status}`;
+  stat.className = `vcard-status ${status}`;
+  stat.textContent = status === 'generating' ? 'GENERANDO...' : status === 'done' ? '✓ LISTO' : 'ERROR';
+  if (status === 'generating') {
+    body.innerHTML = `<div class="vcard-loading-bar" style="margin:0.5rem 0"><div class="vcard-loading-fill"></div></div><div class="vcard-loading-text">Claude está escribiendo el guión...</div>`;
+  }
 }
 
-function setLog(msg) {
-  document.getElementById('progress-log').textContent = '▶ ' + msg;
+function setCardDone(n, v) {
+  const body = document.getElementById(`vbody-${n}`);
+  const preview = (v.guion || '').substring(0, 100) + '...';
+  body.innerHTML = `
+    <div class="vcard-titulo">${v.titulo || 'Sin título'}</div>
+    <div class="vcard-tipo">${v.tipo} · ${(v.tags||[]).length} tags</div>
+    <div class="vcard-preview">${preview}</div>
+    <div class="vcard-actions">
+      <button class="vbtn" onclick="verVideo(${n})">👁 Ver completo</button>
+      <button class="vbtn" onclick="copiarGuion(${n})">📋 Copiar</button>
+      <button class="vbtn green" onclick="abrirCapCut()">🎬 CapCut</button>
+    </div>`;
 }
 
-function resetPipeline() {
-  [1,2,3,4].forEach(i => {
-    setPipeStatus(i, 'idle');
-    document.getElementById('pst-'+i).className = 'pstep';
+function setCardError(n, msg) {
+  const body = document.getElementById(`vbody-${n}`);
+  body.innerHTML = `<div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--red);padding:0.5rem">⚠️ Error: ${msg}<br><br><button class="vbtn" onclick="reintentarVideo(${n})">↩ Reintentar</button></div>`;
+}
+
+// ── MODAL ─────────────────────────────────────
+function verVideo(n) {
+  const v = videosData.find(x => x.id === n);
+  if (!v || !v.data) return;
+  const d = v.data;
+  document.getElementById('m-titulo').textContent = d.titulo || '';
+  document.getElementById('m-hook').textContent = d.hook || '—';
+  document.getElementById('m-guion').textContent = d.guion || '—';
+  document.getElementById('m-desc').textContent = d.descripcion || '—';
+  document.getElementById('m-miniatura').textContent = d.miniatura || '—';
+  document.getElementById('m-tags').innerHTML = (d.tags||[]).map(t=>`<span class="mtag">#${t}</span>`).join('');
+  document.getElementById('modal').classList.add('open');
+  window._modalN = n;
+}
+
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function closeModalOutside(e) { if(e.target.id==='modal') closeModal(); }
+
+function copiarModal() {
+  const v = videosData.find(x => x.id === window._modalN);
+  if (!v || !v.data) return;
+  const d = v.data;
+  const text = `TÍTULO: ${d.titulo}\n\nHOOK: ${d.hook}\n\nGUIÓN:\n${d.guion}\n\nDESCRIPCIÓN:\n${d.descripcion}\n\nTAGS: ${(d.tags||[]).join(', ')}`;
+  navigator.clipboard.writeText(text).then(() => toast('📋 ¡Guión copiado!'));
+}
+
+function copiarGuion(n) {
+  const v = videosData.find(x => x.id === n);
+  if (!v || !v.data) return;
+  navigator.clipboard.writeText(v.data.guion || '').then(() => toast('📋 Guión copiado'));
+}
+
+// ── EXPORT ────────────────────────────────────
+function exportarTodo() {
+  const done = videosData.filter(v => v.status === 'done' && v.data);
+  const text = done.map(v => {
+    const d = v.data;
+    return `═══════════════════════════════\nVIDEO #${v.id} — ${v.tipo}\n═══════════════════════════════\n\nTÍTULO: ${d.titulo}\n\nHOOK: ${d.hook}\n\nGUIÓN:\n${d.guion}\n\nDESCRIPCIÓN:\n${d.descripcion}\n\nTAGS: ${(d.tags||[]).join(', ')}\n\nMINIATURA: ${d.miniatura}\n`;
+  }).join('\n\n');
+  navigator.clipboard.writeText(text).then(() => toast(`📋 ${done.length} guiones copiados`));
+}
+
+function exportarDocx() {
+  const done = videosData.filter(v => v.status === 'done' && v.data);
+  let html = `<html><head><meta charset="UTF-8"><style>body{font-family:Georgia;margin:2cm} h1{color:#FF8C00} h2{color:#8B2500} .tag{background:#fff3e0;padding:2px 6px;border-radius:3px;margin:2px;display:inline-block}</style></head><body>`;
+  html += `<h1 style="text-align:center">EL GRAN SECRETO — ${done.length} Guiones</h1>`;
+  done.forEach(v => {
+    const d = v.data;
+    html += `<hr><h1>VIDEO #${v.id} — ${v.tipo}</h1><h2>${d.titulo}</h2><p><b>HOOK:</b> ${d.hook}</p><h2>Guión</h2><p>${(d.guion||'').replace(/\n/g,'<br>')}</p><h2>Descripción SEO</h2><p>${d.descripcion}</p><p><b>Tags:</b> ${(d.tags||[]).map(t=>`<span class="tag">#${t}</span>`).join(' ')}</p><p><b>Miniatura:</b> ${d.miniatura}</p>`;
   });
-  setProgress(0);
+  html += '</body></html>';
+  const blob = new Blob([html], {type:'application/msword'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `ElGranSecreto_${done.length}Videos.doc`;
+  a.click();
+  toast('📄 Documento descargado');
 }
 
-async function stepStart(n, icon, msg) {
-  setPipeStatus(n, 'active');
-  document.getElementById('pst-'+n).className = 'pstep active';
-  setProgress((n-1)*25 + 5);
-  setLog(msg);
-  await sleep(400);
+function abrirCapCut() {
+  window.open('https://www.capcut.com/create', '_blank');
+  toast('🎬 Abriendo CapCut — pega el guión y sube el audio');
 }
 
-async function stepDone(n) {
-  setPipeStatus(n, 'done');
-  document.getElementById('pst-'+n).className = 'pstep done';
-  setProgress(n*25);
-  await sleep(300);
+function reintentarVideo(n) {
+  const v = videosData.find(x => x.id === n);
+  if (!v) return;
+  v.status = 'pending';
+  const key = document.getElementById('claude-key').value.trim();
+  if (!key) { toast('⚠️ Pon tu API Key'); return; }
+  generarVideo(v, key);
 }
 
-function setPipeStatus(n, status) {
-  const icon = document.getElementById('pi-'+n);
-  const stat = document.getElementById('ps-'+n);
-  icon.className = 'pipe-icon ' + (status==='active'?'active':status==='done'?'done':status==='error'?'error':'');
-  stat.className = 'pipe-status ' + status;
-  stat.textContent = status==='idle'?'IDLE':status==='active'?'ACTIVO':status==='done'?'✓ LISTO':'ERROR';
-}
-
-function showOutput(v) {
-  document.getElementById('output-section').style.display = 'block';
-  document.getElementById('out-titulo').textContent = v.titulo || '';
-  document.getElementById('out-guion-text').textContent = v.guion || '';
-  document.getElementById('out-desc').textContent = v.descripcion || '';
-  currentScript = v.guion || '';
-
-  const tagsEl = document.getElementById('out-tags');
-  tagsEl.innerHTML = (v.tags||[]).map(t=>`<span class="tag">#${t}</span>`).join('');
-}
-
-function addHistory(v) {
-  history.unshift({ titulo: v.titulo, tipo: v.tipo, fecha: new Date().toLocaleTimeString('es-MX') });
-  const el = document.getElementById('history-list');
-  el.innerHTML = history.slice(0,8).map(h=>`
-    <div class="hist-item">
-      <div>
-        <div class="hist-title">${h.titulo}</div>
-        <div class="hist-meta">${h.fecha} · ${h.tipo}</div>
-      </div>
-      <div class="hist-badge done">LISTO</div>
-    </div>`).join('');
+// ── HELPERS ───────────────────────────────────
+function setProgreso(pct, msg) {
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('prog-log').textContent = '▶ ' + msg;
 }
 
 function updateStats() {
-  totalVideos++; hoyVideos++;
-  const tipo = document.getElementById('video-type').value;
-  if (tipo === 'short') shortsCount++;
-  else if (tipo === 'largo') largosCount++;
-  else { shortsCount++; largosCount++; }
-  document.getElementById('st-total').textContent = totalVideos;
-  document.getElementById('st-hoy').textContent = hoyVideos;
-  document.getElementById('st-shorts').textContent = shortsCount;
-  document.getElementById('st-largos').textContent = largosCount;
+  document.getElementById('st-total').textContent = videosData.length || 0;
+  document.getElementById('st-listos').textContent = listos;
+  document.getElementById('st-shorts').textContent = shorts;
+  document.getElementById('st-largos').textContent = largos;
 }
 
-function showTab(tab) {
-  document.querySelectorAll('.out-tab').forEach(t=>t.classList.remove('active'));
-  document.querySelectorAll('.out-panel').forEach(p=>p.classList.remove('active'));
-  event.target.classList.add('active');
-  document.getElementById('tab-'+tab).classList.add('active');
-}
-
-function copyText(id) {
-  const text = document.getElementById(id).textContent;
-  navigator.clipboard.writeText(text).then(()=>toast('📋 ¡Copiado!'));
-}
-
-function copyPictoryScript() {
-  navigator.clipboard.writeText(currentScript).then(()=>{
-    toast('📋 Guión copiado — pégalo en Pictory');
-    window.open('https://pictory.ai', '_blank');
-  });
-}
-
-let toastTimeout;
+let toastT;
 function toast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
-  clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(()=>t.classList.remove('show'), 3500);
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('show'), 3500);
 }
-
-function sleep(ms) { return new Promise(r=>setTimeout(r,ms)); }
 </script>
 </body>
 </html>
